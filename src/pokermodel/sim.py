@@ -53,6 +53,25 @@ def play_hand(game: Game, p1: np.ndarray, p2: np.ndarray, rng: np.random.Generat
     return record
 
 
+def play_session_records(
+    game: Game, hero: np.ndarray, opponent: np.ndarray, hands: int, rng: np.random.Generator
+) -> list[tuple[HandRecord, int]]:
+    """Like play_session, but keeps every hand: (record, hero's seat). Seats alternate; the hero
+    is in seat 0 on even hands."""
+    out = []
+    for h in range(hands):
+        if h % 2 == 0:
+            out.append((play_hand(game, hero, opponent, rng), 0))
+        else:
+            out.append((play_hand(game, opponent, hero, rng), 1))
+    return out
+
+
+def hero_result(record: HandRecord, hero_seat: int) -> float:
+    """Chips the hero won in this hand."""
+    return record.payoff if hero_seat == 0 else -record.payoff
+
+
 def play_session(
     game: Game, a: np.ndarray, b: np.ndarray, hands: int, rng: np.random.Generator
 ) -> np.ndarray:
