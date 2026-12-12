@@ -18,12 +18,6 @@ few million human hands.
   if a real bottleneck appears (likely hand evaluation at HandHQ scale).
 - **D2**: Datasets live in `data/`, which is git-ignored, and are fetched by scripts. Why: the repo
   is public and the data is large (see [HandHQ spec](../data/handhq.md)).
-- **D4**: **Visualization tools.** TensorBoard for training curves and the Embedding Projector
-  (the learned player space, as interactive PCA, t-SNE or UMAP views). A local Streamlit app for
-  session replay: step through a session hand by hand and watch the model's estimate converge
-  (issue #9). Weights & Biases is optional and only for synthetic data, since it sends data to an
-  external service. Why: the owner wants to see the model working, not only read numbers;
-  TensorBoard and Streamlit run locally and are standard with PyTorch.
 - **D3**: Planned layout (created as the code arrives):
 
   ```
@@ -40,12 +34,40 @@ few million human hands.
   tests/
   ```
 
+- **D4**: **Visualization tools.** TensorBoard for training curves and the Embedding Projector
+  (the learned player space, as interactive PCA, t-SNE or UMAP views). A local Streamlit app for
+  session replay: step through a session hand by hand and watch the model's estimate converge
+  (issue #9). Weights & Biases is optional and only for synthetic data, since it sends data to an
+  external service. Why: the owner wants to see the model working, not only read numbers;
+  TensorBoard and Streamlit run locally and are standard with PyTorch.
+- **D5**: **Tooling.** uv manages the environment and pins Python 3.12 (`.python-version`); pytest
+  runs the tests; ruff lints and formats; GitHub Actions runs lint, format check and tests on
+  Ubuntu and Windows for every push to `main` or an epic/child branch and for every PR. Why: one
+  command sets up any machine, 3.12 is safe for PyTorch and scientific libraries, and CI gives
+  "checks pass" in the merge rules a real meaning.
+- **D6**: **Commands** (run from the repo root):
+
+  | What | Command |
+  |---|---|
+  | Install (creates `.venv`, installs Python 3.12 if missing) | `uv sync` |
+  | Run tests | `uv run pytest` |
+  | Lint | `uv run ruff check .` |
+  | Format | `uv run ruff format .` |
+
+  If uv is missing: `python -m pip install --user uv`, then use `python -m uv` in place of `uv`.
+
 ## Open questions
 
-- Package manager (uv vs. pip) and test runner (pytest is the default) are fixed with the first code.
-- Commands (install, run, test, lint) are added here with the first code.
+- None right now. NumPy and PyTorch are added as dependencies by the issues that first use them.
 
 ## Decision history
+
+### 2026-12-12: Tooling and commands
+- **Decision:** Added D5 (uv, Python 3.12, pytest, ruff, GitHub Actions on Ubuntu and Windows) and
+  D6 (commands).
+- **Why:** Approved by the owner in chat as the design note for #2.
+- **Replaces:** the open questions on package manager, test runner and commands.
+- **Decided by:** Eyal, in chat (recorded in #2)
 
 ### 2026-12-12: Visualization tools
 - **Decision:** Added D4 (TensorBoard with the Embedding Projector, a Streamlit session replay app,
