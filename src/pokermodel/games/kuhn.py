@@ -182,3 +182,27 @@ def format_ranges(player: np.ndarray) -> str:
         )
         lines.append(f"{situation:<17} {action:<6} {cards}")
     return "\n".join(lines)
+
+
+def with_bet_prob(player: np.ndarray, history: str, card: int, prob: float) -> np.ndarray:
+    """A copy of `player` with the bet/call probability at one infoset set to `prob`."""
+    p = player.copy()
+    p[infoset_index(history, card)] = [1.0 - prob, prob]
+    return p
+
+
+def example_players(gto: np.ndarray) -> dict[str, np.ndarray]:
+    """Hand-made illustration players: GTO with one tendency pushed too far. Not the synthetic
+    population used for training (that is issue #4)."""
+    j, q, k = 0, 1, 2
+    station = with_bet_prob(with_bet_prob(gto, "pb", q, 1.0), "b", q, 1.0)
+    station = with_bet_prob(station, "b", j, 0.5)
+    maniac = with_bet_prob(with_bet_prob(gto, "", j, 0.8), "p", j, 0.8)
+    slowplayer = with_bet_prob(with_bet_prob(gto, "", k, 0.0), "p", k, 0.3)
+    nit = with_bet_prob(with_bet_prob(gto, "pb", q, 0.0), "b", q, 0.0)
+    return {
+        "Calls too much (station)": station,
+        "Bluffs too much (maniac)": maniac,
+        "Traps with K (slowplayer)": slowplayer,
+        "Folds too much (nit)": nit,
+    }

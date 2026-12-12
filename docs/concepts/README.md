@@ -7,6 +7,7 @@ why) and links to outside sources for the general theory. See
 
 | Explainer | Covers |
 |---|---|
+| [kuhn-explorer.md](kuhn-explorer.md) | **Start here.** How to run the interactive Kuhn Explorer, and a 10-minute guided tour |
 | [kuhn.md](kuhn.md) | Kuhn poker, how a player is stored (12×2 table), reading a player by card and as ranges |
 | [gto-and-cfr.md](gto-and-cfr.md) | GTO as the reference point, our CFR+ solver, the convergence plot, why GTO wins nothing against some bad players |
 | [best-response-and-exploitability.md](best-response-and-exploitability.md) | The oracle, our seat-averaged exploitability, reading the exploitation table |

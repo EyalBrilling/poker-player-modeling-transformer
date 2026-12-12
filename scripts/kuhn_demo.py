@@ -1,8 +1,9 @@
 """Kuhn demo (issue #3): solve Kuhn with CFR+, show the GTO player, and measure how much a
 perfect opponent could win from a few deviating players.
 
-Run:  uv run python scripts/kuhn_demo.py
+Run:  python -m uv run python scripts/kuhn_demo.py
 Writes the convergence plot to outputs/kuhn/cfr_convergence.png.
+For an interactive version, see apps/kuhn_explorer.py.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from pokermodel.games.kuhn import (  # noqa: E402
     BET,
     GAME_VALUE,
     Kuhn,
+    example_players,
     format_ranges,
     infoset_index,
 )
@@ -29,30 +31,7 @@ from pokermodel.solver import (  # noqa: E402
 )
 
 OUT = Path("outputs/kuhn")
-J, Q, K = 0, 1, 2
-
-
-def set_bet(player, history: str, card: int, prob: float):
-    """Return a copy of `player` with the bet/call probability at one infoset changed."""
-    p = player.copy()
-    p[infoset_index(history, card)] = [1.0 - prob, prob]
-    return p
-
-
-def deviating_players(gto):
-    """Hand-made example players: GTO with one tendency pushed too far. For illustration only;
-    the real synthetic player population is issue #4."""
-    calls_too_much = set_bet(set_bet(gto, "pb", Q, 1.0), "b", Q, 1.0)
-    calls_too_much = set_bet(calls_too_much, "b", J, 0.5)
-    bluffs_too_much = set_bet(set_bet(gto, "", J, 0.8), "p", J, 0.8)
-    traps_with_k = set_bet(set_bet(gto, "", K, 0.0), "p", K, 0.3)
-    folds_too_much = set_bet(set_bet(gto, "pb", Q, 0.0), "b", Q, 0.0)
-    return {
-        "Calls too much (station)": calls_too_much,
-        "Bluffs too much (maniac)": bluffs_too_much,
-        "Traps with K (slowplayer)": traps_with_k,
-        "Folds too much (nit)": folds_too_much,
-    }
+J = 0
 
 
 def main() -> None:
@@ -85,7 +64,7 @@ def main() -> None:
     header = f"{'player':<28}{'GTO wins':>10}{'best response wins':>20}{'gap':>9}"
     print(header)
     print("-" * len(header))
-    for name, player in deviating_players(gto).items():
+    for name, player in example_players(gto).items():
         # CFR+'s GTO is accurate to ~0.00004, so a true 0 can come out as -0.00002;
         # round to the printed precision so it shows as 0.0000, not -0.0000
         gto_gain = round(seat_averaged_value(game, gto, player), 4) + 0.0

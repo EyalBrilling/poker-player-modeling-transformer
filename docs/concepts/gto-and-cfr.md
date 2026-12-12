@@ -32,7 +32,7 @@ chips/hand, and the demo's 3,000 iterations reach about 0.00004 in a few seconds
 
 ## How to read the convergence plot
 
-`uv run python scripts/kuhn_demo.py` saves `outputs/kuhn/cfr_convergence.png`:
+`python -m uv run python scripts/kuhn_demo.py` saves `outputs/kuhn/cfr_convergence.png`:
 - x axis: iterations; y axis: exploitability of the average strategy. Both are logarithmic.
 - A straight downward line on a log-log plot means steady, predictable convergence.
 - The jagged edge late in the run is normal: the solver is circling the equilibrium at a scale

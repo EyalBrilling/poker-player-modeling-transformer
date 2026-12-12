@@ -23,6 +23,8 @@ class CFRResult:
     player: np.ndarray  # the average strategy: the solver's answer
     iterations: int
     history: list[tuple[int, float]] = field(default_factory=list)  # (iteration, exploitability)
+    # (iteration, average strategy at that iteration), recorded with `log_every` to watch learning
+    snapshots: list[tuple[int, np.ndarray]] = field(default_factory=list)
 
 
 def _regret_matching(regrets: np.ndarray, legal: np.ndarray) -> np.ndarray:
@@ -82,12 +84,13 @@ class _Pass:
 
 
 def cfr_plus(game: Game, iterations: int, log_every: int | None = None) -> CFRResult:
-    """Run CFR+ for `iterations` iterations. With `log_every`, record the average strategy's
-    exploitability every `log_every` iterations (and at the last one)."""
+    """Run CFR+ for `iterations` iterations. With `log_every`, record the average strategy and
+    its exploitability every `log_every` iterations (and at the last one)."""
     regrets = np.zeros((game.num_infosets, game.num_actions))
     strategy_sum = np.zeros_like(regrets)
     legal = game.legal_mask.astype(float)
     result_history: list[tuple[int, float]] = []
+    snapshots: list[tuple[int, np.ndarray]] = []
 
     def current_strategy() -> np.ndarray:
         return np.stack([_regret_matching(regrets[i], legal[i]) for i in range(game.num_infosets)])
@@ -104,6 +107,10 @@ def cfr_plus(game: Game, iterations: int, log_every: int | None = None) -> CFRRe
             regrets[:] = np.maximum(regrets + pass_.delta, 0.0)  # the "+": floor at zero
 
         if log_every and (t % log_every == 0 or t == iterations):
-            result_history.append((t, exploitability(game, average())))
+            avg = average()
+            result_history.append((t, exploitability(game, avg)))
+            snapshots.append((t, avg))
 
-    return CFRResult(player=average(), iterations=iterations, history=result_history)
+    return CFRResult(
+        player=average(), iterations=iterations, history=result_history, snapshots=snapshots
+    )
