@@ -53,14 +53,23 @@ few million human hands.
   | Run tests | `uv run pytest` |
   | Lint | `uv run ruff check .` |
   | Format | `uv run ruff format .` |
+  | Kuhn demo (GTO, ranges, exploitation table, convergence plot in `outputs/kuhn/`) | `uv run python scripts/kuhn_demo.py` |
 
   If uv is missing: `python -m pip install --user uv`, then use `python -m uv` in place of `uv`.
 
 ## Open questions
 
-- None right now. NumPy and PyTorch are added as dependencies by the issues that first use them.
+- None right now. PyTorch is added as a dependency by the issue that first uses it (#6).
 
 ## Decision history
+
+### 2026-12-12: First runtime dependencies and the Kuhn demo
+- **Decision:** NumPy and matplotlib are now dependencies; the Kuhn demo command is added to D6.
+  Experiment outputs go to `outputs/` (git-ignored).
+- **Why:** #3 needs arrays for the solver and a plot for the convergence curve.
+- **Replaces:** the open question "NumPy and PyTorch are added by the issues that first use them"
+  (NumPy is now added; PyTorch still waits for #6).
+- **Decided by:** agent, implementing the approved design note on #3
 
 ### 2026-12-12: Tooling and commands
 - **Decision:** Added D5 (uv, Python 3.12, pytest, ruff, GitHub Actions on Ubuntu and Windows) and
