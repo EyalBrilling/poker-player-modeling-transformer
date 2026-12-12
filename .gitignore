@@ -1,5 +1,5 @@
 # Datasets are fetched by scripts, never committed (see specs/data/handhq.md)
-data/
+/data/
 
 # Experiment outputs
 runs/
