@@ -56,6 +56,10 @@ The goals and decisions behind the project live in [specs/](specs/README.md):
   Every feature PR that introduces a concept (a game, a solver, a metric, a model part) adds or
   updates a plain-language explainer in `docs/concepts/` (what it is, why it exists here, how to
   read its output), and lists it in the PR. See [roadmap spec](specs/product/roadmap.md), D5.
+- **Discuss before, walk through after.** Every issue has a design gate (post a design note and wait
+  for the owner's approval before writing code) and a walkthrough gate (demo the result and walk
+  through the explainer; the issue closes only when the owner confirms it is clear). See
+  [roadmap spec](specs/product/roadmap.md), D7.
 - **Every experiment ends in a measurable result.** An experiment PR includes the numbers or plots
   it produced and how to reproduce them with one command.
 - **No raw hand-history data in git.** The repo is public. Datasets are downloaded by scripts into

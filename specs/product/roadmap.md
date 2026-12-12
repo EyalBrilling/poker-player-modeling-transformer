@@ -38,6 +38,16 @@ to keep the project alive: small, visible wins, never weeks without a graph.
   | M4 | Safe exploitation on humans | Counter-strategies against modeled human players, with a confidence report. |
   | M5 | Product prototype | Import a hand-history file, get an opponent profile with confidence, and play against a bot sampled near that profile. |
 
+- **D7**: **Every stage is discussed, before and after.** Each issue has two gates. *Design gate:*
+  before any code, the agent posts a design note on the issue (what we build, the choices, a
+  recommendation, and what the owner will be able to see when it's done) and waits for the owner's
+  approval. *Walkthrough gate:* before the issue closes, the agent demos the result and walks
+  through the explainer, and the owner confirms it is clear. Why: the owner must understand every
+  stage, and reading an explainer after the fact is not enough.
+- **D8**: **The transformer design is its own discussion**, held after the Kuhn engine (#3) and
+  before the player generator (#4) is built (issue #8). Why: by then the owner knows what the
+  network reads, and its decisions shape what #4 and #5 must produce.
+
 ## Open questions
 
 - The exact share of oracle gain and loss bound for M1 are set in the M1 epic once the baseline
@@ -46,6 +56,13 @@ to keep the project alive: small, visible wins, never weeks without a graph.
   response) in M1? Recommended: yes, the network must beat it to matter.
 
 ## Decision history
+
+### 2026-12-12: Discussion gates and a dedicated transformer discussion
+- **Decision:** Added D7 (design and walkthrough gates on every issue) and D8 (transformer design
+  discussion as its own issue, #8, between #3 and #4).
+- **Why:** The owner wants to discuss and understand every stage, not just read explainers.
+- **Replaces:** nothing (new). D5 still holds; D7 strengthens it.
+- **Decided by:** Eyal, in chat
 
 ### 2026-12-12: Initial roadmap
 - **Decision:** D1–D6 as above.
