@@ -25,6 +25,7 @@ Specs say *what* and *why*. Issues say *what to do next*. Code is *how*.
 
 - `product/`: who it's for and what it does
 - `tech/`: how it's built
+- `data/`: datasets: what they contain, what was verified, how they may be used
 - `reviews/`: outside reviews of the idea and the responses to them. Reviews don't decide
   anything; the decisions they lead to go into the specs above.
 
@@ -34,6 +35,9 @@ Add a new folder when a new area comes up (e.g. `legal/`, `marketing/`) and list
 
 | Spec | Status | What it covers |
 |------|--------|----------------|
-<!-- Add one row per spec, e.g.:
-| [product/target-users.md](product/target-users.md) | draft | Who the product is for and what problem it solves for them |
--->
+| [product/vision.md](product/vision.md) | draft | The learned player space, who it's for, what it is not (no real-time assistance), where data comes from |
+| [product/roadmap.md](product/roadmap.md) | draft | The game ladder (Kuhn → Leduc → HandHQ), milestones and how each is measured |
+| [tech/model.md](tech/model.md) | draft | Transformer player encoder, range-based reasoning, opponent model vs. counter-strategy |
+| [tech/stack.md](tech/stack.md) | draft | Python, NumPy, PyTorch; repository layout; commands |
+| [data/handhq.md](data/handhq.md) | draft | The HandHQ human dataset: contents, verified facts, usage rules |
+| [reviews/literature-2026-12.md](reviews/literature-2026-12.md) | draft | Related research and products, and where the open gap is |

@@ -2,30 +2,25 @@
 
 Guidance for Claude (and any AI agent) working in this repository.
 
-> [!WARNING]
-> **This file is still the generic template.** It must be adapted to this project before any
-> other work.
->
-> If you are an agent and this notice is still here, your first task is to finish the setup in
-> [README.md](README.md) ("Starting a new project"). In this file that means:
-> - Replace every `<placeholder>` with this project's real name, summary, specs and commands.
-> - Adjust the rules to the project if needed (e.g. extra hard rules, privacy or legal concerns),
->   and record each adjustment in a spec with "chat" or the issue as its source.
-> - Delete this notice.
->
-> If the human hasn't told you what the project is yet, ask them before filling anything in.
-> Don't invent a project description.
+## Project: poker-player-modeling-transformer
 
-## Project: <Project name>
+A research project, aiming at a product, that learns a **model of human poker players** from hand
+histories. A transformer reads a player's history of hands and places the player as a point in a
+learned **player space**. The same space serves two uses: **profiling and safely exploiting** a
+real opponent (from the user's own hand-history database), and **sampling realistic, human-like
+opponents** for practice. It is a study tool for no-limit hold'em players, never a real-time
+assistant during play.
 
-<One short paragraph: what the product is, who it's for, and the problem it solves.>
+The work climbs a ladder of games with exact ground truth (Kuhn poker, then Leduc), and then moves
+to real human data (the public HandHQ dataset).
 
 The goals and decisions behind the project live in [specs/](specs/README.md):
-<!-- List the main specs here as they are created, e.g.:
-- [Target users](specs/product/target-users.md)
-- [Core features](specs/product/features.md)
-- [Tech stack](specs/tech/stack.md)
--->
+- [Vision and product direction](specs/product/vision.md)
+- [Research roadmap and milestones](specs/product/roadmap.md)
+- [Model design](specs/tech/model.md)
+- [Tech stack and layout](specs/tech/stack.md)
+- [HandHQ dataset](specs/data/handhq.md)
+- [Literature review, 2026-12](specs/reviews/literature-2026-12.md)
 
 ## Before you do anything
 
@@ -55,7 +50,21 @@ The goals and decisions behind the project live in [specs/](specs/README.md):
 - Don't commit secrets, API keys, or personal data about real users.
 - When unsure, ask in the issue (comment) rather than guessing.
 
+### Project-specific rules
+
+- **Understanding is a deliverable.** The human owner directs the design; agents write the code.
+  Every feature PR that introduces a concept (a game, a solver, a metric, a model part) adds or
+  updates a plain-language explainer in `docs/concepts/` (what it is, why it exists here, how to
+  read its output), and lists it in the PR. See [roadmap spec](specs/product/roadmap.md), D5.
+- **Every experiment ends in a measurable result.** An experiment PR includes the numbers or plots
+  it produced and how to reproduce them with one command.
+- **No raw hand-history data in git.** The repo is public. Datasets are downloaded by scripts into
+  `data/` (git-ignored). Never commit hand histories, player IDs, or files derived from them
+  that identify players. See [HandHQ spec](specs/data/handhq.md).
+- **Never build real-time assistance.** No feature may read a live table or advise during play.
+  See [vision spec](specs/product/vision.md), D2.
+
 ## Repository layout and commands
 
-See [specs/tech/stack.md](specs/tech/stack.md) <!-- create it with the first tech decision -->.
-Commands (install, run, test, lint) are added there with the first code.
+See [specs/tech/stack.md](specs/tech/stack.md). Commands (install, run, test, lint) are added there
+with the first code.

@@ -1,0 +1,26 @@
+# Datasets are fetched by scripts, never committed (see specs/data/handhq.md)
+data/
+
+# Experiment outputs
+runs/
+outputs/
+*.pt
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local agent settings
+.claude/settings.local.json
