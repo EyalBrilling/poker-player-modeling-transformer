@@ -70,5 +70,6 @@ The goals and decisions behind the project live in [specs/](specs/README.md):
 
 ## Repository layout and commands
 
-See [specs/tech/stack.md](specs/tech/stack.md). Commands (install, run, test, lint) are added there
-with the first code.
+See [specs/tech/stack.md](specs/tech/stack.md) (D6) for all commands. In short: `uv sync` to install,
+`uv run pytest` to test, `uv run ruff check .` and `uv run ruff format .` to lint and format.
+Run all three before opening a PR; CI runs them too.
