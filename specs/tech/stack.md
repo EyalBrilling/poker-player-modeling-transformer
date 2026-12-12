@@ -18,6 +18,12 @@ few million human hands.
   if a real bottleneck appears (likely hand evaluation at HandHQ scale).
 - **D2**: Datasets live in `data/`, which is git-ignored, and are fetched by scripts. Why: the repo
   is public and the data is large (see [HandHQ spec](../data/handhq.md)).
+- **D4**: **Visualization tools.** TensorBoard for training curves and the Embedding Projector
+  (the learned player space, as interactive PCA, t-SNE or UMAP views). A local Streamlit app for
+  session replay: step through a session hand by hand and watch the model's estimate converge
+  (issue #9). Weights & Biases is optional and only for synthetic data, since it sends data to an
+  external service. Why: the owner wants to see the model working, not only read numbers;
+  TensorBoard and Streamlit run locally and are standard with PyTorch.
 - **D3**: Planned layout (created as the code arrives):
 
   ```
@@ -28,6 +34,7 @@ few million human hands.
     model/       transformer encoder, heads
     train/       training loops
     eval/        metrics and plots
+  apps/          Streamlit apps (session replay)
   scripts/       data download, experiment entry points
   docs/concepts/ plain-language explainers
   tests/
@@ -39,6 +46,13 @@ few million human hands.
 - Commands (install, run, test, lint) are added here with the first code.
 
 ## Decision history
+
+### 2026-12-12: Visualization tools
+- **Decision:** Added D4 (TensorBoard with the Embedding Projector, a Streamlit session replay app,
+  W&B optional for synthetic data only) and `apps/` to the layout in D3.
+- **Why:** The owner asked to see the model's abilities while it works.
+- **Replaces:** nothing (new)
+- **Decided by:** Eyal, in chat
 
 ### 2026-12-12: Initial stack
 - **Decision:** D1–D3 as above.
