@@ -26,8 +26,11 @@ to keep the project alive: small, visible wins, never weeks without a graph.
   deviations, with noise, tilt episodes, mid-session style switches, and **held-out deviation types**
   used only for testing. Why: four fixed archetypes teach classification, not modeling.
 - **D5**: **Understanding is a deliverable.** Each milestone ships with plain-language explainers
-  in `docs/concepts/`. Why: the owner directs the design and must understand every concept; agents
-  write the code.
+  in `docs/concepts/`. Each explainer covers only what is specific to this project (how the
+  concept appears in our code, how to read its output, the choices we made and why) and links to
+  outside sources for the general theory. Why: the owner directs the design and must understand
+  every concept; agents write the code. Explainers are not textbooks: the general theory already
+  exists, while our choices exist nowhere else.
 - **D6**: Milestones and their success measures:
 
   | # | Milestone | Done when |
@@ -56,6 +59,15 @@ to keep the project alive: small, visible wins, never weeks without a graph.
   response) in M1? Recommended: yes, the network must beat it to matter.
 
 ## Decision history
+
+### 2026-12-12: Explainers cover only project-specific content
+- **Decision:** D5 now says explainers cover only what is specific to this project and link out
+  for general theory.
+- **Why:** The owner pointed out that general theory is already known and documented elsewhere;
+  what needs writing down is how it appears in our code and why we chose it.
+- **Replaces:** D5 "Each milestone ships with plain-language explainers in `docs/concepts/`"
+  (no scope given).
+- **Decided by:** Eyal, in chat (recorded in #3)
 
 ### 2026-12-12: Discussion gates and a dedicated transformer discussion
 - **Decision:** Added D7 (design and walkthrough gates on every issue) and D8 (transformer design

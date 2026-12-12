@@ -45,22 +45,42 @@ few million human hands.
   Ubuntu and Windows for every push to `main` or an epic/child branch and for every PR. Why: one
   command sets up any machine, 3.12 is safe for PyTorch and scientific libraries, and CI gives
   "checks pass" in the merge rules a real meaning.
-- **D6**: **Commands** (run from the repo root):
+- **D6**: **Commands**, run from the repo root in PowerShell (or any shell). They are written as
+  `python -m uv ...` so they work even when the `uv` command is not on PATH, which is the case
+  after `pip install --user uv` on Windows. If `uv` is on your PATH, `uv ...` works the same.
 
   | What | Command |
   |---|---|
-  | Install (creates `.venv`, installs Python 3.12 if missing) | `uv sync` |
-  | Run tests | `uv run pytest` |
-  | Lint | `uv run ruff check .` |
-  | Format | `uv run ruff format .` |
-
-  If uv is missing: `python -m pip install --user uv`, then use `python -m uv` in place of `uv`.
+  | Get uv (once per machine) | `python -m pip install --user uv` |
+  | Install (creates `.venv`, installs Python 3.12 if missing) | `python -m uv sync` |
+  | Run tests | `python -m uv run pytest` |
+  | Lint | `python -m uv run ruff check .` |
+  | Format | `python -m uv run ruff format .` |
+  | Kuhn Explorer (interactive app, opens in the browser) | `python -m uv run streamlit run apps/kuhn_explorer.py` |
+  | Kuhn demo (text version, plot in `outputs/kuhn/`) | `python -m uv run python scripts/kuhn_demo.py` |
 
 ## Open questions
 
-- None right now. NumPy and PyTorch are added as dependencies by the issues that first use them.
+- None right now. PyTorch is added as a dependency by the issue that first uses it (#6).
 
 ## Decision history
+
+### 2026-12-12: Commands written for Windows; Streamlit, pandas and Altair added
+- **Decision:** D6 commands are written as `python -m uv ...`, and the Kuhn Explorer command is
+  added. Streamlit, pandas and Altair are dependencies (for `apps/`).
+- **Why:** On the owner's Windows machine `uv` is not on PATH after `pip install --user uv`, so
+  `uv ...` failed; `python -m uv` always works. The owner asked for an interactive visualizer for
+  the #3 walkthrough.
+- **Replaces:** D6 commands written as `uv ...`, with a footnote about `python -m uv`.
+- **Decided by:** Eyal, in chat (recorded in #3)
+
+### 2026-12-12: First runtime dependencies and the Kuhn demo
+- **Decision:** NumPy and matplotlib are now dependencies; the Kuhn demo command is added to D6.
+  Experiment outputs go to `outputs/` (git-ignored).
+- **Why:** #3 needs arrays for the solver and a plot for the convergence curve.
+- **Replaces:** the open question "NumPy and PyTorch are added by the issues that first use them"
+  (NumPy is now added; PyTorch still waits for #6).
+- **Decided by:** agent, implementing the approved design note on #3
 
 ### 2026-12-12: Tooling and commands
 - **Decision:** Added D5 (uv, Python 3.12, pytest, ruff, GitHub Actions on Ubuntu and Windows) and

@@ -54,8 +54,10 @@ The goals and decisions behind the project live in [specs/](specs/README.md):
 
 - **Understanding is a deliverable.** The human owner directs the design; agents write the code.
   Every feature PR that introduces a concept (a game, a solver, a metric, a model part) adds or
-  updates a plain-language explainer in `docs/concepts/` (what it is, why it exists here, how to
-  read its output), and lists it in the PR. See [roadmap spec](specs/product/roadmap.md), D5.
+  updates a plain-language explainer in `docs/concepts/`, and lists it in the PR. Explainers cover
+  only what is specific to this project (how the concept appears in our code, how to read its
+  output, the choices we made and why) and link out for general theory; they are not textbooks.
+  See [roadmap spec](specs/product/roadmap.md), D5.
 - **Discuss before, walk through after.** Every issue has a design gate (post a design note and wait
   for the owner's approval before writing code) and a walkthrough gate (demo the result and walk
   through the explainer; the issue closes only when the owner confirms it is clear). See
@@ -70,6 +72,8 @@ The goals and decisions behind the project live in [specs/](specs/README.md):
 
 ## Repository layout and commands
 
-See [specs/tech/stack.md](specs/tech/stack.md) (D6) for all commands. In short: `uv sync` to install,
-`uv run pytest` to test, `uv run ruff check .` and `uv run ruff format .` to lint and format.
-Run all three before opening a PR; CI runs them too.
+See [specs/tech/stack.md](specs/tech/stack.md) (D6) for all commands. In short:
+`python -m uv sync` to install, `python -m uv run pytest` to test, `python -m uv run ruff check .`
+and `python -m uv run ruff format .` to lint and format. Run all three before opening a PR; CI runs
+them too. The owner works on Windows: always give commands in this `python -m uv` form, which works
+in PowerShell without `uv` on PATH.
